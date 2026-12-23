@@ -1,1 +1,1 @@
-{"name":"neuraxai","compatibility_date":"2026-01-01","assets":{"directory":"./dist"},"routes":[{"pattern":"neuraxai.dworld.store","custom_domain":true}]}
+{"name":"neuraxai","compatibility_date":"2026-01-01","workers_dev":true,"preview_urls":false,"assets":{"directory":"./dist"},"routes":[{"pattern":"neuraxai.dworld.store","custom_domain":true}]}
