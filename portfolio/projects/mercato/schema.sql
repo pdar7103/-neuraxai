@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS organizations(id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('admin','agent')),active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES accounts(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS auth_limits(key TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS products(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),name TEXT NOT NULL,description TEXT NOT NULL,category TEXT NOT NULL,price INTEGER NOT NULL CHECK(price>=0),stock INTEGER NOT NULL CHECK(stock>=0),active INTEGER NOT NULL DEFAULT 1,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS shoppers(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),email TEXT NOT NULL,name TEXT NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,created_at INTEGER NOT NULL,UNIQUE(org_id,email));
+CREATE TABLE IF NOT EXISTS shopper_sessions(token_hash TEXT PRIMARY KEY,shopper_id TEXT NOT NULL REFERENCES shoppers(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),shopper_id TEXT NOT NULL REFERENCES shoppers(id),status TEXT NOT NULL,total INTEGER NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS order_items(id TEXT PRIMARY KEY,order_id TEXT NOT NULL REFERENCES orders(id),product_id TEXT NOT NULL REFERENCES products(id),name TEXT NOT NULL,quantity INTEGER NOT NULL,price INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS mc_products_org ON products(org_id,active);
+CREATE INDEX IF NOT EXISTS mc_orders_org ON orders(org_id,created_at);
+CREATE INDEX IF NOT EXISTS mc_orders_shopper ON orders(shopper_id,created_at);
+CREATE INDEX IF NOT EXISTS mc_items_order ON order_items(order_id);
+CREATE TRIGGER IF NOT EXISTS mc_reserve BEFORE INSERT ON order_items BEGIN SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM products p JOIN orders o ON o.id=NEW.order_id WHERE p.id=NEW.product_id AND p.org_id=o.org_id AND p.active=1 AND p.stock>=NEW.quantity AND p.price=NEW.price) THEN RAISE(ABORT,'Stock or price changed') END; UPDATE products SET stock=stock-NEW.quantity WHERE id=NEW.product_id; END;
