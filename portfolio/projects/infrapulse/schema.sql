@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS organizations(id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('admin','agent')),active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES accounts(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS auth_limits(key TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS monitors(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),name TEXT NOT NULL,environment TEXT NOT NULL,description TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,interval_sec INTEGER NOT NULL CHECK(interval_sec BETWEEN 60 AND 86400),active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL,last_report INTEGER,last_status TEXT);
+CREATE TABLE IF NOT EXISTS health_reports(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),monitor_id TEXT NOT NULL REFERENCES monitors(id),status TEXT NOT NULL CHECK(status IN ('Up','Down','Degraded')),latency_ms INTEGER NOT NULL CHECK(latency_ms BETWEEN 0 AND 600000),note TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS incidents(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),monitor_id TEXT NOT NULL REFERENCES monitors(id),title TEXT NOT NULL,severity TEXT NOT NULL,status TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS incident_events(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),incident_id TEXT NOT NULL REFERENCES incidents(id),actor TEXT NOT NULL,note TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ip_monitors_org ON monitors(org_id,created_at);
+CREATE INDEX IF NOT EXISTS ip_reports_monitor ON health_reports(org_id,monitor_id,created_at);
+CREATE INDEX IF NOT EXISTS ip_incidents_org ON incidents(org_id,updated_at);
+CREATE INDEX IF NOT EXISTS ip_events_org ON incident_events(org_id,incident_id);
+CREATE TRIGGER IF NOT EXISTS ip_report_limit BEFORE INSERT ON health_reports BEGIN SELECT CASE WHEN NOT EXISTS(SELECT 1 FROM monitors WHERE id=NEW.monitor_id AND org_id=NEW.org_id AND active=1 AND (last_report IS NULL OR last_report<=NEW.created_at-30000)) THEN RAISE(ABORT,'Monitor inactive or reporting too quickly') END; END;
+CREATE TRIGGER IF NOT EXISTS ip_report_latest AFTER INSERT ON health_reports BEGIN UPDATE monitors SET last_report=NEW.created_at,last_status=NEW.status WHERE id=NEW.monitor_id AND org_id=NEW.org_id; END;
