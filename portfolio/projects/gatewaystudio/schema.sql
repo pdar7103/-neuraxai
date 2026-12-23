@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS gs_organizations(id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_accounts(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES gs_organizations(id),email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('admin','agent')),active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES gs_accounts(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_auth_limits(key TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_endpoints(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES gs_organizations(id),name TEXT NOT NULL,slug TEXT NOT NULL,description TEXT NOT NULL,method TEXT NOT NULL CHECK(method IN ('GET','POST')),response TEXT NOT NULL,status_code INTEGER NOT NULL,active INTEGER NOT NULL DEFAULT 1,updated_at INTEGER NOT NULL,UNIQUE(org_id,slug));
+CREATE TABLE IF NOT EXISTS gs_api_keys(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES gs_organizations(id),endpoint_id TEXT NOT NULL REFERENCES gs_endpoints(id),name TEXT NOT NULL,token_hash TEXT NOT NULL UNIQUE,prefix TEXT NOT NULL,active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_request_logs(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES gs_organizations(id),endpoint_id TEXT NOT NULL REFERENCES gs_endpoints(id),key_id TEXT NOT NULL REFERENCES gs_api_keys(id),method TEXT NOT NULL,status_code INTEGER NOT NULL,latency_ms INTEGER NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS gs_usage_limits(key_id TEXT PRIMARY KEY REFERENCES gs_api_keys(id),window INTEGER NOT NULL,count INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS gs_endpoints_org ON gs_endpoints(org_id,updated_at);
+CREATE INDEX IF NOT EXISTS gs_keys_org ON gs_api_keys(org_id,created_at);
+CREATE INDEX IF NOT EXISTS gs_logs_org ON gs_request_logs(org_id,created_at);
+CREATE INDEX IF NOT EXISTS gs_sessions_user ON gs_sessions(user_id);
