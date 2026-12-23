@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS organizations(id TEXT PRIMARY KEY,name TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS accounts(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),email TEXT NOT NULL UNIQUE,name TEXT NOT NULL,salt TEXT NOT NULL,password_hash TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('admin','agent')),active INTEGER NOT NULL DEFAULT 1,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id TEXT NOT NULL REFERENCES accounts(id),expires INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS auth_limits(key TEXT PRIMARY KEY,window INTEGER NOT NULL,count INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS vendors(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),name TEXT NOT NULL,email TEXT NOT NULL,tax_id TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS invoices(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),vendor_id TEXT NOT NULL REFERENCES vendors(id),number TEXT NOT NULL,invoice_date TEXT NOT NULL,due_date TEXT NOT NULL,currency TEXT NOT NULL,subtotal INTEGER NOT NULL,tax INTEGER NOT NULL,total INTEGER NOT NULL,status TEXT NOT NULL,created_by TEXT NOT NULL,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,UNIQUE(org_id,vendor_id,number));
+CREATE TABLE IF NOT EXISTS invoice_lines(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),invoice_id TEXT NOT NULL REFERENCES invoices(id),description TEXT NOT NULL,quantity INTEGER NOT NULL,unit_cents INTEGER NOT NULL,tax_bps INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS invoice_events(id TEXT PRIMARY KEY,org_id TEXT NOT NULL REFERENCES organizations(id),invoice_id TEXT NOT NULL REFERENCES invoices(id),actor TEXT NOT NULL,action TEXT NOT NULL,note TEXT NOT NULL,created_at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS ll_invoices_org ON invoices(org_id,updated_at);
+CREATE INDEX IF NOT EXISTS ll_lines_org ON invoice_lines(org_id,invoice_id);
+CREATE INDEX IF NOT EXISTS ll_events_org ON invoice_events(org_id,invoice_id);
+CREATE INDEX IF NOT EXISTS ll_vendors_org ON vendors(org_id);
+CREATE INDEX IF NOT EXISTS ll_sessions_user ON sessions(user_id);
