@@ -1,0 +1,362 @@
+[
+  {
+    "text": "invoice payment charge refund",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "credit card charged twice",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "billing statement amount",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "payment failed refund",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "subscription price invoice",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "wrong charge receipt",
+    "label": "Billing",
+    "y": 0,
+    "split": "base"
+  },
+  {
+    "text": "ledger reconciliation mismatch",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "remittance advice missing",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "GST tax invoice incorrect",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "duplicate debit entry",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "credit note not received",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "accounts payable discrepancy",
+    "label": "Billing",
+    "y": 0,
+    "split": "adapt"
+  },
+  {
+    "text": "ledger entry mismatch",
+    "label": "Billing",
+    "y": 0,
+    "split": "test"
+  },
+  {
+    "text": "remittance receipt missing",
+    "label": "Billing",
+    "y": 0,
+    "split": "test"
+  },
+  {
+    "text": "GST invoice discrepancy",
+    "label": "Billing",
+    "y": 0,
+    "split": "test"
+  },
+  {
+    "text": "app error crash bug",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "website not loading error",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "software freezes screen",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "login password error",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "connection timeout server",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "application broken update",
+    "label": "Technical",
+    "y": 1,
+    "split": "base"
+  },
+  {
+    "text": "webhook callback timeout",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "API gateway returns 503",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "OAuth token refresh fails",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "container deployment crash",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "SDK integration exception",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "database migration failed",
+    "label": "Technical",
+    "y": 1,
+    "split": "adapt"
+  },
+  {
+    "text": "webhook integration fails",
+    "label": "Technical",
+    "y": 1,
+    "split": "test"
+  },
+  {
+    "text": "OAuth refresh exception",
+    "label": "Technical",
+    "y": 1,
+    "split": "test"
+  },
+  {
+    "text": "container deployment timeout",
+    "label": "Technical",
+    "y": 1,
+    "split": "test"
+  },
+  {
+    "text": "buy product quote pricing",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "sales demo request",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "purchase plan upgrade",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "new customer pricing",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "product trial quote",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "enterprise purchase demo",
+    "label": "Sales",
+    "y": 2,
+    "split": "base"
+  },
+  {
+    "text": "procurement RFP response",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "enterprise seat licensing",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "vendor onboarding proposal",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "commercial quotation request",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "proof of concept pilot",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "annual contract negotiation",
+    "label": "Sales",
+    "y": 2,
+    "split": "adapt"
+  },
+  {
+    "text": "procurement proposal request",
+    "label": "Sales",
+    "y": 2,
+    "split": "test"
+  },
+  {
+    "text": "seat licensing quotation",
+    "label": "Sales",
+    "y": 2,
+    "split": "test"
+  },
+  {
+    "text": "contract pilot negotiation",
+    "label": "Sales",
+    "y": 2,
+    "split": "test"
+  },
+  {
+    "text": "change email profile",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "delete my account",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "update address profile",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "account settings change",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "user name update",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "close account membership",
+    "label": "Account",
+    "y": 3,
+    "split": "base"
+  },
+  {
+    "text": "tenant ownership transfer",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "workspace administrator reassignment",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "organization identity update",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "SSO member provisioning",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "workspace membership removal",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "organization owner migration",
+    "label": "Account",
+    "y": 3,
+    "split": "adapt"
+  },
+  {
+    "text": "tenant owner transfer",
+    "label": "Account",
+    "y": 3,
+    "split": "test"
+  },
+  {
+    "text": "administrator reassignment request",
+    "label": "Account",
+    "y": 3,
+    "split": "test"
+  },
+  {
+    "text": "SSO member removal",
+    "label": "Account",
+    "y": 3,
+    "split": "test"
+  }
+]
